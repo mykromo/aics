@@ -235,6 +235,34 @@ tbody tr:hover { background: #f0f5fa; }
 
 .cta { margin-top: 28px; text-align: center; }
 
+/* ---------- Home design ---------- */
+.hero { min-height: 400px; align-items: end; padding-bottom: 90px; }
+.hero h1 { font-weight: 700; }
+.welcome-banner {
+    margin: 0 0 20px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 1.25rem;
+    text-align: center;
+    scroll-margin-top: 80px;
+}
+.notice { text-align: center; color: var(--text); font-size: 0.9rem; font-weight: 700; }
+.table-wrap { border: 1px solid var(--border); box-shadow: none; border-radius: 8px; }
+th { background: #eaf6ff; color: #000; }
+td { border-bottom: 2px solid #f0f0f0; }
+.btn { background: #0a7cff; }
+.btn:hover { background: #0866d1; }
+.btn-light { background: white; color: var(--primary); }
+.btn-light:hover { background: #e8eef4; }
+footer { scroll-margin-top: 0; }
+
+@media (max-width: 720px) {
+    .hero { min-height: 260px; padding-bottom: 40px; }
+    .welcome-banner { font-size: 1.05rem; }
+}
+
 /* ---------- About ---------- */
 .prose p { margin: 0 0 16px; }
 .contact-list {
