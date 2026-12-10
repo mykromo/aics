@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request Documents | AICS Appoint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <nav>
+            <a href="about_us.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Signup</a>
+        </nav>
+    </header>
+
+    <main class="center-page">
+        <div class="card wide">
+            <h1>Request Documents</h1>
+            <form>
+                <div class="row">
+                    <label>First name <input type="text" placeholder="First name" required></label>
+                    <label>Last name <input type="text" placeholder="Last name" required></label>
+                </div>
+                <label>Student ID <input type="text" pattern="\d{1,6}" maxlength="6" placeholder="000000" required></label>
+                <div class="row">
+                    <label>Email <input type="email" placeholder="Email address" required></label>
+                    <label>Phone <input type="tel" placeholder="Phone no." required></label>
+                </div>
+                <label>Document requested
+                    <select name="document" required>
+                        <option>Form 137 (Permanent Student Record)</option>
+                        <option>Form 136 (Report Card)</option>
+                        <option>Certificate of Good Moral</option>
+                        <option>Certificate of Registration</option>
+                        <option>Honorable Dismissal</option>
+                        <option>Transcript of Records (TOR)</option>
+                        <option>College Diploma</option>
+                        <option>CAV (Certification, Authentication, and Verification)</option>
+                        <option>Certificate of Graduation</option>
+                    </select>
+                </label>
+                <label>Other documents <input type="text" placeholder="Documents that are not listed"></label>
+                <button class="btn btn-block" type="submit">Submit</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,221 @@
+:root {
+    --primary: #093C5D;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(9, 60, 93, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Header ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background: var(--primary);
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.brand:hover { text-decoration: none; }
+.brand img { width: 40px; height: 40px; object-fit: contain; }
+
+nav { display: flex; align-items: center; gap: 20px; }
+nav a { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
+nav a:hover { color: white; text-decoration: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn:hover { background: var(--accent-hover); text-decoration: none; }
+.btn-light { background: white; color: var(--primary); }
+.btn-light:hover { background: #e8eef4; }
+.btn-block { width: 100%; }
+
+.link-btn {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 360px;
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    background: var(--primary) url("images/AICS%20BANNER.png") center / cover;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(9, 60, 93, 0.55), rgba(9, 60, 93, 0.8));
+}
+.hero h1 {
+    position: relative;
+    max-width: 800px;
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    line-height: 1.2;
+}
+
+/* ---------- Layout ---------- */
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+.center-page {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 66px);
+    padding: 24px 16px;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.card.wide { max-width: 640px; }
+.card h1, .card h2 { margin: 0 0 20px; font-size: 1.5rem; text-align: center; }
+
+.section-title { margin: 0 0 8px; font-size: 1.6rem; color: var(--primary); }
+.notice { margin: 0 0 24px; color: var(--muted); }
+
+/* ---------- Forms ---------- */
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; }
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+}
+input:focus, select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+    border-color: transparent;
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+.form-foot { margin: 4px 0 0; text-align: center; font-size: 0.9rem; color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+/* ---------- Table ---------- */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--primary); color: white; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f0f5fa; }
+
+.cta { margin-top: 28px; text-align: center; }
+
+/* ---------- About ---------- */
+.prose p { margin: 0 0 16px; }
+.contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.contact-item i { margin-top: 4px; color: var(--primary); }
+.contact-item span { overflow-wrap: anywhere; }
+
+/* ---------- Popovers ---------- */
+[popover] {
+    width: min(92vw, 440px);
+    max-height: 90vh;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    color: var(--text);
+}
+[popover].wide { width: min(92vw, 640px); }
+[popover]::backdrop { background: rgba(9, 60, 93, 0.5); backdrop-filter: blur(2px); }
+[popover] .card { box-shadow: none; max-width: none; }
+
+/* ---------- Footer ---------- */
+footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 32px;
+    background: var(--primary);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+.footer-item { display: flex; align-items: flex-start; gap: 12px; }
+.footer-item i { margin-top: 4px; }
+.footer-item p { margin: 0; overflow-wrap: anywhere; }
