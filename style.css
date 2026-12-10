@@ -49,8 +49,71 @@ header {
 .brand img { width: 40px; height: 40px; object-fit: contain; }
 
 nav { display: flex; align-items: center; gap: 20px; }
-nav a { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
-nav a:hover { color: white; text-decoration: none; }
+nav a, .nav-link { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
+nav a:hover, .nav-link:hover { color: white; text-decoration: none; }
+nav a[aria-current="page"]:not(.btn) { color: white; font-weight: 600; box-shadow: 0 2px 0 white; }
+nav a.btn { color: var(--primary); }
+.nav-link { border: 0; background: none; padding: 0; font-family: inherit; cursor: pointer; }
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 0 auto;
+    background: white;
+    transition: transform 0.2s, background 0.2s;
+}
+.nav-toggle span { position: relative; }
+.nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+.nav-toggle span::before { top: -7px; }
+.nav-toggle span::after { top: 7px; }
+.nav-open .nav-toggle span { background: transparent; }
+.nav-open .nav-toggle span::before { transform: translateY(7px) rotate(45deg); }
+.nav-open .nav-toggle span::after { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 720px) {
+    header { padding: 10px 16px; flex-wrap: wrap; }
+    .brand { font-size: 1.05rem; }
+    .nav-toggle { display: block; }
+    nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 8px;
+    }
+    .nav-open nav { display: flex; }
+    nav a, .nav-link {
+        padding: 14px 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 1rem;
+        text-align: left;
+    }
+    nav a[aria-current="page"]:not(.btn) { box-shadow: none; }
+    nav .btn { margin-top: 8px; padding: 12px; text-align: center; }
+    nav a.btn { border-top: 0; }
+
+    .hero { min-height: 240px; }
+    main { padding: 28px 16px; }
+    .card { padding: 24px 18px; }
+    th, td { padding: 10px 12px; font-size: 0.9rem; }
+    footer { padding: 24px 16px; }
+    .center-page { min-height: calc(100vh - 64px); }
+    input, select { font-size: 16px; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {

@@ -9,10 +9,13 @@
 <body>
     <header>
         <a class="brand" href="index.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
-        <nav>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+        <nav id="site-nav">
+            <a href="index.html">Home</a>
             <a href="about_us.html">About</a>
-            <a href="login.html">Login</a>
-            <a href="signup.html">Signup</a>
+            <a href="request.html">Request</a>
+            <a href="login.html" aria-current="page">Login</a>
+            <a class="btn btn-light" href="signup.html">Signup</a>
         </nav>
     </header>
 
@@ -28,5 +31,6 @@
             </form>
         </div>
     </main>
+    <script src="script.js"></script>
 </body>
 </html>
