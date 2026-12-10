@@ -239,16 +239,19 @@ tbody tr:hover { background: #f0f5fa; }
 .hero { min-height: 400px; align-items: end; padding-bottom: 90px; }
 .hero h1 { font-weight: 700; }
 .welcome-banner {
-    margin: 0 0 20px;
-    padding: 14px 20px;
-    border-radius: 8px;
+    width: 90%;
+    margin: 0 auto 28px;
+    padding: 12px 20px;
+    border-radius: 6px;
     background: var(--primary);
     color: white;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
     text-align: center;
     scroll-margin-top: 80px;
 }
-.notice { text-align: center; color: var(--text); font-size: 0.9rem; font-weight: 700; }
+.notice { margin: 0 0 28px; text-align: center; color: #000; font-size: 0.8rem; font-weight: 700; }
 .table-wrap { border: 1px solid var(--border); box-shadow: none; border-radius: 8px; }
 th { background: #eaf6ff; color: #000; }
 td { border-bottom: 2px solid #f0f0f0; }
@@ -260,7 +263,7 @@ footer { scroll-margin-top: 0; }
 
 @media (max-width: 720px) {
     .hero { min-height: 260px; padding-bottom: 40px; }
-    .welcome-banner { font-size: 1.05rem; }
+    .welcome-banner { width: 100%; font-size: 1rem; }
 }
 
 /* ---------- About ---------- */
