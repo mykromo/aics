@@ -7,6 +7,13 @@ menuButton.onclick = function () {
     nav.classList.toggle("open");
 };
 
+// close the menu when you click outside of it
+document.onclick = function (event) {
+    if (!nav.contains(event.target) && !menuButton.contains(event.target)) {
+        nav.classList.remove("open");
+    }
+};
+
 // highlight the nav item that was clicked
 for (var i = 0; i < navItems.length; i++) {
     navItems[i].onclick = function () {
