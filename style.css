@@ -52,8 +52,18 @@ nav .active, nav a[aria-current="page"] {
     font-weight: bold;
     border-bottom: 2px solid white;
 }
-nav .btn.active { border-bottom: none; box-shadow: 0 0 0 3px #7fb0d6; }
-nav a.btn { color: #093C5D; }
+/* Login / Signup button in the nav (blue, white text) */
+nav .btn, nav a.btn {
+    padding: 10px 28px;
+    border-radius: 10px;
+    background: #0a7cff;
+    color: white;
+    font-size: 18px;
+    font-weight: normal;
+    text-align: center;
+}
+nav .btn:hover { background: #0866d1; color: white; }
+nav .btn.active { border-bottom: none; background: #0866d1; box-shadow: 0 0 0 3px #7fb0d6; }
 
 /* hamburger button (hidden on computer) */
 .nav-toggle {
@@ -290,14 +300,13 @@ footer {
         text-align: left;
     }
     nav .active, nav a[aria-current="page"] { border-bottom: none; background: #164a70; }
-    nav .btn {
+    nav .btn, nav a.btn {
         margin: 16px 16px 0;
         padding: 14px;
-        text-align: center;
-        color: white;
-        background: #0a7cff;
+        font-size: 18px;
+        font-weight: normal;
     }
-    nav .btn.active { box-shadow: none; background: #0866d1; }
+    nav .btn.active { box-shadow: none; }
 
     .hero { min-height: 250px; padding: 40px 16px; align-items: center; }
     .hero h1 { font-size: 28px; }
