@@ -24,3 +24,14 @@ for (var i = 0; i < navItems.length; i++) {
         nav.classList.remove("open");
     };
 }
+
+// links inside a popup (Login <-> Signup): close this popup, then open the other one
+var switchButtons = document.querySelectorAll("[data-switch]");
+for (var k = 0; k < switchButtons.length; k++) {
+    switchButtons[k].onclick = function () {
+        var thisPopup = this.closest("[popover]");
+        var otherPopup = document.getElementById(this.dataset.switch);
+        thisPopup.hidePopover();
+        otherPopup.showPopover();
+    };
+}
