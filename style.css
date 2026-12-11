@@ -251,7 +251,24 @@ tr:last-child td { border-bottom: none; }
 }
 [popover].wide { width: 640px; }
 [popover]::backdrop { background: rgba(9, 60, 93, 0.5); }
-[popover] .card { box-shadow: none; max-width: none; }
+[popover] .card { box-shadow: none; max-width: none; position: relative; }
+
+/* X button in the top right of the popup */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #6b7280;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+.close-btn:hover { background: #f0f0f0; color: #093C5D; }
 
 /* ---------- Footer ---------- */
 footer {
@@ -266,6 +283,42 @@ footer {
 .footer-item { display: flex; gap: 12px; }
 .footer-item i { margin-top: 4px; }
 .footer-item p { margin: 0; overflow-wrap: anywhere; }
+
+/* "My Requests" nav link only shows when logged in */
+.logged-in-only { display: none; }
+.logged-in .logged-in-only { display: inline; }
+
+/* ---------- Login demo ---------- */
+.greeting {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #093C5D;
+}
+.error-msg { margin: -8px 0 0; color: #dc2626; font-size: 14px; }
+.error-msg:empty { display: none; }
+
+/* ---------- My Requests page ---------- */
+.filter-buttons { display: flex; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    background: white;
+    color: #093C5D;
+    font-size: 14px;
+    cursor: pointer;
+}
+.filter-btn.active { background: #093C5D; border-color: #093C5D; color: white; }
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+.status.pending { background: #fef3c7; color: #92400e; }
+.status.completed { background: #dcfce7; color: #166534; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 720px) {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AICS Appoint</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=7">
     <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -16,7 +16,8 @@
             <a href="#documents">Document</a>
             <a href="#contact">Contact</a>
             <button class="nav-link" popovertarget="request-popup">Request</button>
-            <button class="btn" popovertarget="login-popup">Login</button>
+            <a href="my_requests.html" class="logged-in-only">My Requests</a>
+            <button class="btn" id="login-btn" popovertarget="login-popup">Login</button>
         </nav>
     </header>
 
@@ -59,10 +60,12 @@
     <!-- Login -->
     <div id="login-popup" popover>
         <div class="card">
+            <button type="button" class="close-btn" popovertarget="login-popup" popovertargetaction="hide">&times;</button>
             <h2>Login</h2>
-            <form>
-                <label>Email <input type="email" placeholder="you@example.com" required></label>
-                <label>Password <input type="password" placeholder="Enter your password" required></label>
+            <form class="login-form">
+                <label>Email <input type="email" name="email" placeholder="you@example.com" required></label>
+                <label>Password <input type="password" name="password" placeholder="Enter your password" required></label>
+                <p class="error-msg"></p>
                 <a class="small" href="#">Forgot password?</a>
                 <button class="btn btn-block" type="submit">Login</button>
                 <p class="form-foot">Don't have an account? <button type="button" class="link-btn" data-switch="signup-popup">Signup</button></p>
@@ -73,6 +76,7 @@
     <!-- Signup -->
     <div id="signup-popup" popover>
         <div class="card">
+            <button type="button" class="close-btn" popovertarget="signup-popup" popovertargetaction="hide">&times;</button>
             <h2>Signup</h2>
             <form>
                 <label>Email <input type="email" placeholder="you@example.com" required></label>
@@ -87,6 +91,7 @@
     <!-- Request -->
     <div id="request-popup" popover class="wide">
         <div class="card wide">
+            <button type="button" class="close-btn" popovertarget="request-popup" popovertargetaction="hide">&times;</button>
             <h2>Request Documents</h2>
             <form>
                 <div class="row">
@@ -116,6 +121,6 @@
             </form>
         </div>
     </div>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>
