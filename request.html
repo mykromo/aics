@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Request Documents | AICS Appoint</title>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <header>
@@ -23,7 +23,7 @@
     <main class="center-page">
         <div class="card wide">
             <h1>Request Documents</h1>
-            <form>
+            <form class="request-form">
                 <div class="row">
                     <label>First name <input type="text" placeholder="First name" required></label>
                     <label>Last name <input type="text" placeholder="Last name" required></label>
@@ -46,11 +46,12 @@
                         <option>Certificate of Graduation</option>
                     </select>
                 </label>
-                <label>Other documents <input type="text" placeholder="Documents that are not listed"></label>
+                <label>Other documents <input type="text" name="other" placeholder="Documents that are not listed"></label>
+                <p class="error-msg"></p>
                 <button class="btn btn-block" type="submit">Submit</button>
             </form>
         </div>
     </main>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=11"></script>
 </body>
 </html>

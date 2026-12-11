@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AICS Appoint</title>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=11">
     <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -93,7 +93,7 @@
         <div class="card wide">
             <button type="button" class="close-btn" popovertarget="request-popup" popovertargetaction="hide">&times;</button>
             <h2>Request Documents</h2>
-            <form>
+            <form class="request-form">
                 <div class="row">
                     <label>First name <input type="text" placeholder="First name" required></label>
                     <label>Last name <input type="text" placeholder="Last name" required></label>
@@ -116,11 +116,12 @@
                         <option>Certificate of Graduation</option>
                     </select>
                 </label>
-                <label>Other documents <input type="text" placeholder="Documents that are not listed"></label>
+                <label>Other documents <input type="text" name="other" placeholder="Documents that are not listed"></label>
+                <p class="error-msg"></p>
                 <button class="btn btn-block" type="submit">Submit</button>
             </form>
         </div>
     </div>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=11"></script>
 </body>
 </html>

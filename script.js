@@ -80,28 +80,84 @@ if (localStorage.getItem("loggedIn") === "yes") {
 
 // ---------- My Requests page ----------
 var requests = [
-    { no: "REQ-0001", document: "Form 137 (Permanent Student Record)", date: "Nov 03, 2026", status: "Completed" },
-    { no: "REQ-0002", document: "Certificate of Good Moral", date: "Nov 10, 2026", status: "Completed" },
-    { no: "REQ-0003", document: "Transcript of Records (TOR)", date: "Nov 24, 2026", status: "Completed" },
-    { no: "REQ-0004", document: "Certificate of Registration", date: "Dec 02, 2026", status: "Pending" },
-    { no: "REQ-0005", document: "College Diploma", date: "Dec 07, 2026", status: "Pending" },
-    { no: "REQ-0006", document: "Certificate of Graduation", date: "Dec 09, 2026", status: "Pending" }
+    { no: "REQ-0001", document: "Form 137 (Permanent Student Record)", date: "Nov 03, 2026", status: "Delivered" },
+    { no: "REQ-0002", document: "Certificate of Good Moral", date: "Nov 10, 2026", status: "Delivered" },
+    { no: "REQ-0003", document: "Transcript of Records (TOR)", date: "Nov 24, 2026", status: "Out for Delivery" },
+    { no: "REQ-0004", document: "Certificate of Registration", date: "Dec 02, 2026", status: "Out for Delivery" },
+    { no: "REQ-0005", document: "College Diploma", date: "Dec 07, 2026", status: "Preparing" },
+    { no: "REQ-0006", document: "Certificate of Graduation", date: "Dec 09, 2026", status: "Preparing" }
 ];
 
+// stops typed text like <b> from being treated as HTML
+function safeText(text) {
+    var div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// get the requests the user made (saved in the browser)
+function getSavedRequests() {
+    var saved = localStorage.getItem("myRequests");
+    if (saved) {
+        return JSON.parse(saved);
+    }
+    return [];
+}
+
+// ---------- Request form ----------
+var requestForms = document.querySelectorAll(".request-form");
+for (var q = 0; q < requestForms.length; q++) {
+    requestForms[q].onsubmit = function (event) {
+        event.preventDefault(); // stop the page from reloading
+
+        var errorMsg = this.querySelector(".error-msg");
+
+        // you need to be logged in to send a request
+        if (localStorage.getItem("loggedIn") !== "yes") {
+            errorMsg.textContent = "Please log in first to submit a request.";
+            return;
+        }
+
+        // the document they picked (plus "other documents" if they typed one)
+        var documentName = this.querySelector('[name="document"]').value;
+        var other = this.querySelector('[name="other"]').value.trim();
+        if (other !== "") {
+            documentName = documentName + ", " + other;
+        }
+
+        // today's date, like "Dec 10, 2026"
+        var today = new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+
+        // next request number, like REQ-0007
+        var saved = getSavedRequests();
+        var nextNumber = requests.length + saved.length + 1;
+        var requestNo = "REQ-" + String(nextNumber).padStart(4, "0");
+
+        saved.push({ no: requestNo, document: documentName, date: today, status: "Preparing" });
+        localStorage.setItem("myRequests", JSON.stringify(saved));
+
+        window.location.href = "my_requests.html";
+    };
+}
+
+// ---------- Show the list ----------
 var requestList = document.getElementById("request-list");
 
 function showRequests(filter) {
+    // newest requests on top: the user's saved ones first, then the dummy ones
+    var allRequests = getSavedRequests().reverse().concat(requests.slice().reverse());
+
     requestList.innerHTML = "";
-    for (var r = 0; r < requests.length; r++) {
-        var item = requests[r];
+    for (var r = 0; r < allRequests.length; r++) {
+        var item = allRequests[r];
         if (filter !== "all" && item.status !== filter) continue;
 
         var row = document.createElement("tr");
         row.innerHTML =
             '<td data-label="Request No.">' + item.no + '</td>' +
-            '<td data-label="Document">' + item.document + '</td>' +
+            '<td data-label="Document">' + safeText(item.document) + '</td>' +
             '<td data-label="Date Requested">' + item.date + '</td>' +
-            '<td data-label="Status"><span class="status ' + item.status.toLowerCase() + '">' + item.status + '</span></td>';
+            '<td data-label="Status"><span class="status ' + item.status.toLowerCase().replaceAll(" ", "-") + '">' + item.status + '</span></td>';
         requestList.appendChild(row);
     }
 }
