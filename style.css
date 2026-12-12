@@ -1,4 +1,4 @@
-﻿/* ---------- Basics ---------- */
+/* ---------- Basics ---------- */
 * { box-sizing: border-box; }
 
 body {
@@ -317,10 +317,11 @@ footer {
     font-size: 13px;
     font-weight: bold;
 }
-/* order: Preparing -> Out for Delivery -> Delivered */
-.status.preparing { background: #fef3c7; color: #92400e; }        /* yellow */
-.status.out-for-delivery { background: #dbeafe; color: #1e40af; } /* blue */
-.status.delivered { background: #dcfce7; color: #166534; }        /* green */
+/* order: Preparing -> Processing -> Waiting for Pick Up -> Completed */
+.status.preparing { background: #fef3c7; color: #92400e; }           /* yellow */
+.status.processing { background: #dbeafe; color: #1e40af; }          /* blue */
+.status.waiting-for-pick-up { background: #ede9fe; color: #5b21b6; } /* purple */
+.status.completed { background: #dcfce7; color: #166534; }           /* green */
 
 /* ---------- Phone ---------- */
 @media (max-width: 720px) {

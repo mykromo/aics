@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Requests | AICS Appoint</title>
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=13">
     <script>
         // go back to login if not logged in
         if (localStorage.getItem("loggedIn") !== "yes") {
@@ -33,8 +33,9 @@
         <div class="filter-buttons">
             <button class="filter-btn active" data-filter="all">All</button>
             <button class="filter-btn" data-filter="Preparing">Preparing</button>
-            <button class="filter-btn" data-filter="Out for Delivery">Out for Delivery</button>
-            <button class="filter-btn" data-filter="Delivered">Delivered</button>
+            <button class="filter-btn" data-filter="Processing">Processing</button>
+            <button class="filter-btn" data-filter="Waiting for Pick Up">Waiting for Pick Up</button>
+            <button class="filter-btn" data-filter="Completed">Completed</button>
         </div>
 
         <div class="table-wrap">
@@ -49,6 +50,6 @@
         </div>
     </main>
 
-    <script src="script.js?v=11"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>
