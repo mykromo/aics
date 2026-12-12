@@ -83,7 +83,7 @@ var requests = [
     { no: "REQ-0001", document: "Form 137 / SF1", date: "Nov 03, 2026", status: "Completed" },
     { no: "REQ-0002", document: "Certificate of Good Moral", date: "Nov 10, 2026", status: "Completed" },
     { no: "REQ-0003", document: "Transcript of Records (TOR)", date: "Nov 24, 2026", status: "Waiting for Pick Up" },
-    { no: "REQ-0004", document: "Certificate of Registration", date: "Dec 02, 2026", status: "In Process" },
+    { no: "REQ-0004", document: "Certificate of Registration", date: "Dec 02, 2026", status: "Processing" },
     { no: "REQ-0005", document: "College Diploma", date: "Dec 07, 2026", status: "Preparing" },
     { no: "REQ-0006", document: "Certificate of Graduation", date: "Dec 09, 2026", status: "Preparing" }
 ];
