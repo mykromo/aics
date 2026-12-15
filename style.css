@@ -168,6 +168,23 @@ main {
     font-weight: bold;
 }
 
+/* reminder box (office hours) */
+.reminder {
+    display: flex;
+    gap: 12px;
+    width: 90%;
+    margin: 0 auto 28px;
+    padding: 14px 18px;
+    border-left: 5px solid #f59e0b;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #78350f;
+    font-size: 14px;
+}
+.reminder i { margin-top: 3px; font-size: 18px; color: #f59e0b; }
+.reminder p { margin: 0; }
+.reminder .reminder-title { font-weight: bold; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+
 /* ---------- Cards and forms ---------- */
 .card {
     width: 100%;
@@ -323,6 +340,44 @@ footer {
 .status.waiting-for-pick-up { background: #ede9fe; color: #5b21b6; } /* purple */
 .status.completed { background: #dcfce7; color: #166534; }           /* green */
 
+/* ---------- Registrar page ---------- */
+/* status dropdown, colored like the badges */
+.status-select {
+    width: auto;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.status-select.preparing { background: #fef3c7; color: #92400e; }
+.status-select.processing { background: #dbeafe; color: #1e40af; }
+.status-select.waiting-for-pick-up { background: #ede9fe; color: #5b21b6; }
+.status-select.completed { background: #dcfce7; color: #166534; }
+.status-select option { background: white; color: #1f2937; }
+
+/* Save Changes bar */
+.save-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.save-info { margin: 0 auto 0 0; color: #6b7280; font-size: 14px; }
+.save-info.has-changes { color: #92400e; font-weight: bold; }
+.btn:disabled { background: #cbd5e1; color: white; cursor: not-allowed; }
+.btn-outline { background: white; color: #093C5D; border: 1px solid #cbd5e1; }
+.btn-outline:hover { background: #f0f0f0; }
+.btn-outline:disabled { background: white; color: #cbd5e1; }
+
+/* row with a status that is not saved yet */
+.changed-row { background: #fffbeb; }
+
+.saved-msg { margin: 0 0 12px; color: #166534; font-size: 14px; font-weight: bold; }
+.saved-msg:empty { display: none; }
+
 /* ---------- Phone ---------- */
 @media (max-width: 720px) {
     header { padding: 10px 16px; }
@@ -368,6 +423,7 @@ footer {
     .hero h1 { font-size: 28px; }
     .welcome-banner { width: 100%; font-size: 16px; border-radius: 10px; }
     .notice { text-align: left; }
+    .reminder { width: 100%; }
     main { padding: 20px 16px; }
     .card { padding: 24px 18px; }
     footer { padding: 24px 16px; }

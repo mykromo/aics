@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Requests | AICS Appoint</title>
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=16">
     <script>
         // go back to login if not logged in
         if (localStorage.getItem("loggedIn") !== "yes") {
             window.location.href = "login.html";
+        } else if (localStorage.getItem("role") === "registrar") {
+            window.location.href = "registrar.html";
         }
     </script>
 </head>
@@ -50,6 +52,6 @@
         </div>
     </main>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=16"></script>
 </body>
 </html>

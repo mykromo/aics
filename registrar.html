@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar | AICS Appoint</title>
+    <link rel="stylesheet" href="style.css?v=16">
+    <script>
+        // only the registrar can open this page
+        if (localStorage.getItem("role") !== "registrar") {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <button class="nav-toggle">&#9776;</button>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#documents">Document</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="request.html">Request</a>
+            <a aria-current="page" href="registrar.html" class="logged-in-only">Manage Requests</a>
+            <a class="btn" id="login-btn" href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="welcome-banner">Manage Document Requests</h2>
+        <p class="greeting" id="greeting"></p>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Preparing">Preparing</button>
+            <button class="filter-btn" data-filter="Processing">Processing</button>
+            <button class="filter-btn" data-filter="Waiting for Pick Up">Waiting for Pick Up</button>
+            <button class="filter-btn" data-filter="Completed">Completed</button>
+        </div>
+
+        <div class="save-bar">
+            <p class="save-info" id="save-info">No changes yet.</p>
+            <button class="btn btn-outline" id="cancel-btn" disabled>Cancel</button>
+            <button class="btn" id="save-btn" disabled>Save Changes</button>
+        </div>
+
+        <p class="saved-msg" id="saved-msg"></p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Request No.</th><th>Student</th><th>Document</th><th>Date Requested</th><th>Status</th></tr>
+                </thead>
+                <tbody id="registrar-list">
+                    <!-- rows are added by script.js -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="script.js?v=16"></script>
+</body>
+</html>

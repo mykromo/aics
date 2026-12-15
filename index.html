@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AICS Appoint</title>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=16">
     <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -27,7 +27,13 @@
 
     <main>
         <h2 class="welcome-banner" id="documents">Welcome to AICS Document Request Page</h2>
-        <p class="notice">Registrar's Office is open from 9:00 AM to 4:00 PM only. Document collection is available Monday through Thursday.</p>
+        <div class="reminder">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <p class="reminder-title">Reminder</p>
+                <p>Registrar's Office is open from <b>9:00 AM to 4:00 PM</b> only. Document collection is available <b>Monday through Thursday</b>.</p>
+            </div>
+        </div>
 
         <div class="table-wrap">
             <table>
@@ -95,8 +101,8 @@
             <h2>Request Documents</h2>
             <form class="request-form">
                 <div class="row">
-                    <label>First name <input type="text" placeholder="First name" required></label>
-                    <label>Last name <input type="text" placeholder="Last name" required></label>
+                    <label>First name <input type="text" name="first" placeholder="First name" required></label>
+                    <label>Last name <input type="text" name="last" placeholder="Last name" required></label>
                 </div>
                 <label>Student ID <input type="text" pattern="\d{1,6}" maxlength="6" placeholder="000000" required></label>
                 <div class="row">
@@ -122,6 +128,6 @@
             </form>
         </div>
     </div>
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=16"></script>
 </body>
 </html>
