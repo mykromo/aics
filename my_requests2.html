@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Requests | AICS Appoint</title>
+    <script>
+        // go back to login if not logged in
+        if (localStorage.getItem("loggedIn") !== "yes") {
+            window.location.href = "login2.html";
+        } else if (localStorage.getItem("role") === "registrar") {
+            window.location.href = "registrar2.html";
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css?v=1">
+    <link rel="stylesheet" href="index2.css?v=3">
+    <link rel="stylesheet" href="pages2.css?v=2">
+    <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
+</head>
+<body class="v2 inner">
+    <header id="site-header" class="scrolled">
+        <a class="brand" href="index2.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <button class="nav-toggle">&#9776;</button>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="index2.html#about">About Us</a>
+            <a href="index2.html#documents">Document</a>
+            <a href="index2.html#contact">Contact</a>
+            <a href="request2.html">Request</a>
+            <a href="my_requests2.html" class="logged-in-only" aria-current="page">My Requests</a>
+            <a class="btn" id="login-btn" href="login2.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="blob blob-1"></div>
+            <div class="wrap page-hero-content">
+                <p class="crumbs rise"><a href="index2.html">Home</a><i class="fa-solid fa-chevron-right"></i>My Requests</p>
+                <h1 class="rise" style="--d: 0.1s">My Requested Documents</h1>
+                <p class="greeting rise" style="--d: 0.2s" id="greeting"></p>
+                <div class="page-hero-actions rise" style="--d: 0.3s">
+                    <a class="btn btn-glow" href="request2.html"><i class="fa-solid fa-file-circle-plus"></i> New request</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <div class="mini-stats">
+                <div class="mini-stat rise" style="--d: 0.3s" data-filter="all">
+                    <span class="mini-icon"><i class="fa-solid fa-layer-group"></i></span>
+                    <p class="mini-num" data-stat="all">0</p>
+                    <p class="mini-label">All requests</p>
+                </div>
+                <div class="mini-stat s-preparing rise" style="--d: 0.35s" data-filter="Preparing">
+                    <span class="mini-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <p class="mini-num" data-stat="Preparing">0</p>
+                    <p class="mini-label">Preparing</p>
+                </div>
+                <div class="mini-stat s-processing rise" style="--d: 0.4s" data-filter="Processing">
+                    <span class="mini-icon"><i class="fa-solid fa-gears"></i></span>
+                    <p class="mini-num" data-stat="Processing">0</p>
+                    <p class="mini-label">Processing</p>
+                </div>
+                <div class="mini-stat s-pickup rise" style="--d: 0.45s" data-filter="Waiting for Pick Up">
+                    <span class="mini-icon"><i class="fa-solid fa-box-open"></i></span>
+                    <p class="mini-num" data-stat="Waiting for Pick Up">0</p>
+                    <p class="mini-label">Waiting for Pick Up</p>
+                </div>
+                <div class="mini-stat s-completed rise" style="--d: 0.5s" data-filter="Completed">
+                    <span class="mini-icon"><i class="fa-solid fa-circle-check"></i></span>
+                    <p class="mini-num" data-stat="Completed">0</p>
+                    <p class="mini-label">Completed</p>
+                </div>
+            </div>
+
+            <section class="panel rise" style="--d: 0.5s">
+                <div class="panel-head">
+                    <div>
+                        <h2>Request history</h2>
+                        <p>Newest requests are on top.</p>
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Preparing">Preparing</button>
+                        <button class="filter-btn" data-filter="Processing">Processing</button>
+                        <button class="filter-btn" data-filter="Waiting for Pick Up">Waiting for Pick Up</button>
+                        <button class="filter-btn" data-filter="Completed">Completed</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Request No.</th><th>Document</th><th>Date Requested</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="request-list">
+                            <!-- rows are added by script.js -->
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="empty-msg"><i class="fa-regular fa-folder-open"></i>No requests with this status.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-mini">&copy; 2026 Asian Institute of Computer Studies Commonwealth &middot; <a href="index2.html#contact">Contact us</a></footer>
+
+    <script src="script2.js?v=1"></script>
+    <script src="pages2.js?v=1"></script>
+</body>
+</html>

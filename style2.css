@@ -1,0 +1,317 @@
+/* =========================================================
+   style2.css - base styles for the NEW design
+   (index2.html and the *2.html pages).
+   The old pages use style.css. Keep the two files separate.
+   Load order on new pages: style2.css -> index2.css -> pages2.css
+   ========================================================= */
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* so the fixed header doesn't cover the section */
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background: #f5f7fa;
+    line-height: 1.6;
+}
+
+a { color: #2563eb; text-decoration: none; }
+
+/* ---------- Header and nav ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background: #093C5D;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+.brand img { width: 40px; height: 40px; }
+
+nav { display: flex; align-items: center; gap: 20px; }
+
+nav a, .nav-link {
+    color: #cfd9e2;
+    font-size: 15px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+nav a:hover, .nav-link:hover { color: white; }
+
+nav .active, nav a[aria-current="page"] { color: white; font-weight: bold; }
+
+/* Login / Logout button in the nav */
+nav .btn, nav a.btn {
+    padding: 10px 28px;
+    border-radius: 10px;
+    background: #0a7cff;
+    color: white;
+    font-size: 18px;
+    font-weight: normal;
+    text-align: center;
+}
+nav .btn:hover { background: #0866d1; color: white; }
+nav .btn.active { background: #0866d1; box-shadow: 0 0 0 3px #7fb0d6; }
+
+/* hamburger button (hidden on computer) */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* "My Requests" nav link only shows when logged in */
+.logged-in-only { display: none; }
+.logged-in .logged-in-only { display: inline; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0a7cff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn:hover { background: #0866d1; }
+.btn-light { background: white; color: #093C5D; }
+.btn-light:hover { background: #e8eef4; }
+.btn-block { width: 100%; }
+.btn:disabled { background: #cbd5e1; color: white; cursor: not-allowed; }
+.btn-outline { background: white; color: #093C5D; border: 1px solid #cbd5e1; }
+.btn-outline:hover { background: #f0f0f0; }
+.btn-outline:disabled { background: white; color: #cbd5e1; }
+
+.link-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    color: #2563eb;
+    font-size: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ---------- Cards and forms ---------- */
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(9, 60, 93, 0.12);
+}
+.card.wide { max-width: 640px; }
+.card h1, .card h2 { margin: 0 0 20px; font-size: 24px; text-align: center; color: #093C5D; }
+
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-size: 14px; font-weight: bold; }
+
+input, select, button { font-family: inherit; }
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+input:focus, select:focus {
+    outline: 2px solid #0a7cff;
+    border-color: #0a7cff;
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-foot { margin: 4px 0 0; text-align: center; font-size: 14px; color: #6b7280; }
+.form-foot a { font-weight: bold; }
+.small { font-size: 14px; justify-self: end; margin-top: -8px; }
+
+.error-msg { margin: -8px 0 0; color: #dc2626; font-size: 14px; }
+.error-msg:empty { display: none; }
+
+.greeting { margin: 0 0 20px; font-size: 18px; color: #093C5D; }
+
+/* ---------- Table ---------- */
+.table-wrap {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 2px solid #f0f0f0; }
+th { background: #eaf6ff; }
+tr:last-child td { border-bottom: none; }
+
+/* ---------- Popups ---------- */
+[popover] {
+    width: 440px;
+    max-width: 92vw;
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+}
+[popover].wide { width: 640px; }
+[popover]::backdrop { background: rgba(9, 60, 93, 0.5); }
+[popover] .card { box-shadow: none; max-width: none; position: relative; }
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #6b7280;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+.close-btn:hover { background: #f0f0f0; color: #093C5D; }
+
+/* ---------- Filters and statuses ---------- */
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    background: white;
+    color: #093C5D;
+    font-size: 14px;
+    cursor: pointer;
+}
+.filter-btn.active { background: #093C5D; border-color: #093C5D; color: white; }
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+/* order: Preparing -> Processing -> Waiting for Pick Up -> Completed */
+.status.preparing { background: #fef3c7; color: #92400e; }
+.status.processing { background: #dbeafe; color: #1e40af; }
+.status.waiting-for-pick-up { background: #ede9fe; color: #5b21b6; }
+.status.completed { background: #dcfce7; color: #166534; }
+
+/* ---------- Registrar ---------- */
+.status-select {
+    width: auto;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.status-select.preparing { background: #fef3c7; color: #92400e; }
+.status-select.processing { background: #dbeafe; color: #1e40af; }
+.status-select.waiting-for-pick-up { background: #ede9fe; color: #5b21b6; }
+.status-select.completed { background: #dcfce7; color: #166534; }
+.status-select option { background: white; color: #1f2937; }
+
+.save-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.save-info { margin: 0 auto 0 0; color: #6b7280; font-size: 14px; }
+.save-info.has-changes { color: #92400e; font-weight: bold; }
+
+.changed-row { background: #fffbeb; }
+
+.saved-msg { margin: 0 0 12px; color: #166534; font-size: 14px; font-weight: bold; }
+.saved-msg:empty { display: none; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px) {
+    header { padding: 10px 16px; }
+
+    .nav-toggle { display: block; }
+
+    /* menu slides in from the right side */
+    nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 20;
+        width: 58%;
+        height: 100vh;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 20px 0;
+        background: #0c3350;
+        transform: translateX(100%);
+        transition: transform 0.3s;
+    }
+    nav.open { transform: translateX(0); }
+
+    nav a, .nav-link {
+        padding: 18px 20px;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: left;
+    }
+    nav .active, nav a[aria-current="page"] { background: #164a70; }
+    nav .btn, nav a.btn {
+        margin: 16px 16px 0;
+        padding: 14px;
+        font-size: 18px;
+        font-weight: normal;
+    }
+    nav .btn.active { box-shadow: none; }
+
+    .card { padding: 24px 18px; }
+    .row { grid-template-columns: 1fr; }
+
+    /* table rows turn into cards */
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { padding: 8px 0; border-bottom: 3px solid #eee; }
+    td { padding: 4px 16px; border: none; font-size: 16px; }
+    td::before {
+        content: attr(data-label);
+        display: block;
+        color: #aaa;
+        font-size: 11px;
+        font-weight: bold;
+    }
+}

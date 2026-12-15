@@ -256,7 +256,7 @@ html:not(.js) .preloader { display: none; }
     text-align: center;
     box-shadow: 0 20px 50px rgba(7, 44, 69, 0.12);
 }
-.stat i { font-size: 22px; color: var(--blue); }
+.stat i, .stat svg { font-size: 22px; color: var(--blue); }
 .stat-num { margin: 10px 0 2px; font-size: 34px; font-weight: 800; color: var(--navy-2); }
 .stat-label { margin: 0; font-size: 13px; color: var(--muted); }
 
@@ -384,6 +384,7 @@ html:not(.js) .preloader { display: none; }
     color: #78350f;
 }
 .reminder2 p { margin: 0; }
+.reminder2 .reminder-title { font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #b45309; }
 .reminder2-icon {
     flex: none;
     display: grid;
@@ -395,7 +396,7 @@ html:not(.js) .preloader { display: none; }
     color: white;
     font-size: 18px;
 }
-.reminder2-icon i { animation: ring 2.5s ease-in-out infinite; transform-origin: top center; }
+.reminder2-icon i, .reminder2-icon svg { animation: ring 2.5s ease-in-out infinite; transform-origin: top center; }
 @keyframes ring {
     0%, 60%, 100% { transform: rotate(0); }
     10%, 30% { transform: rotate(18deg); }
@@ -512,7 +513,7 @@ html:not(.js) .preloader { display: none; }
     transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s, border-color 0.3s;
 }
 .v2 .footer2 .contact-card:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--sky); transform: translateY(-4px); }
-.contact-card i { margin-top: 3px; color: var(--sky); font-size: 16px; }
+.contact-card i, .contact-card svg { margin-top: 3px; color: var(--sky); font-size: 16px; }
 .contact-card span { overflow-wrap: anywhere; }
 .footer2-copy {
     max-width: 1140px;

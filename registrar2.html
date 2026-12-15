@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Requests | AICS Appoint</title>
+    <script>
+        // only the registrar can open this page
+        if (localStorage.getItem("role") !== "registrar") {
+            window.location.href = "login2.html";
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css?v=1">
+    <link rel="stylesheet" href="index2.css?v=3">
+    <link rel="stylesheet" href="pages2.css?v=2">
+    <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
+</head>
+<body class="v2 inner">
+    <header id="site-header" class="scrolled">
+        <a class="brand" href="index2.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <button class="nav-toggle">&#9776;</button>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="index2.html#about">About Us</a>
+            <a href="index2.html#documents">Document</a>
+            <a href="index2.html#contact">Contact</a>
+            <a href="request2.html">Request</a>
+            <a href="registrar2.html" class="logged-in-only" aria-current="page">Manage Requests</a>
+            <a class="btn" id="login-btn" href="login2.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="blob blob-1"></div>
+            <div class="wrap page-hero-content">
+                <p class="crumbs rise"><a href="index2.html">Home</a><i class="fa-solid fa-chevron-right"></i>Registrar<i class="fa-solid fa-chevron-right"></i>Manage Requests</p>
+                <h1 class="rise" style="--d: 0.1s">Manage Document Requests</h1>
+                <p class="greeting rise" style="--d: 0.2s" id="greeting"></p>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <div class="mini-stats">
+                <div class="mini-stat rise" style="--d: 0.3s" data-filter="all">
+                    <span class="mini-icon"><i class="fa-solid fa-inbox"></i></span>
+                    <p class="mini-num" data-stat="all">0</p>
+                    <p class="mini-label">Total requests</p>
+                </div>
+                <div class="mini-stat s-preparing rise" style="--d: 0.35s" data-filter="Preparing">
+                    <span class="mini-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                    <p class="mini-num" data-stat="Preparing">0</p>
+                    <p class="mini-label">Preparing</p>
+                </div>
+                <div class="mini-stat s-processing rise" style="--d: 0.4s" data-filter="Processing">
+                    <span class="mini-icon"><i class="fa-solid fa-gears"></i></span>
+                    <p class="mini-num" data-stat="Processing">0</p>
+                    <p class="mini-label">Processing</p>
+                </div>
+                <div class="mini-stat s-pickup rise" style="--d: 0.45s" data-filter="Waiting for Pick Up">
+                    <span class="mini-icon"><i class="fa-solid fa-box-open"></i></span>
+                    <p class="mini-num" data-stat="Waiting for Pick Up">0</p>
+                    <p class="mini-label">Waiting for Pick Up</p>
+                </div>
+                <div class="mini-stat s-completed rise" style="--d: 0.5s" data-filter="Completed">
+                    <span class="mini-icon"><i class="fa-solid fa-circle-check"></i></span>
+                    <p class="mini-num" data-stat="Completed">0</p>
+                    <p class="mini-label">Completed</p>
+                </div>
+            </div>
+
+            <section class="panel rise" style="--d: 0.5s">
+                <div class="panel-head">
+                    <div>
+                        <h2>All requests</h2>
+                        <p>Change a status, then click Save Changes.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="search" placeholder="Search by name, document or number">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Preparing">Preparing</button>
+                        <button class="filter-btn" data-filter="Processing">Processing</button>
+                        <button class="filter-btn" data-filter="Waiting for Pick Up">Waiting for Pick Up</button>
+                        <button class="filter-btn" data-filter="Completed">Completed</button>
+                    </div>
+                </div>
+
+                <div class="save-bar">
+                    <p class="save-info" id="save-info">No changes yet.</p>
+                    <button class="btn btn-outline" id="cancel-btn" disabled>Cancel</button>
+                    <button class="btn" id="save-btn" disabled><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+                </div>
+
+                <p class="saved-msg" id="saved-msg"></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Request No.</th><th>Student</th><th>Document</th><th>Date Requested</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="registrar-list">
+                            <!-- rows are added by script.js -->
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="empty-msg"><i class="fa-regular fa-folder-open"></i>No requests found.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-mini">&copy; 2026 Asian Institute of Computer Studies Commonwealth &middot; Registrar's Office</footer>
+
+    <script src="script2.js?v=1"></script>
+    <script src="pages2.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | AICS Appoint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css?v=1">
+    <link rel="stylesheet" href="index2.css?v=3">
+    <link rel="stylesheet" href="pages2.css?v=2">
+    <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
+</head>
+<body class="v2 inner">
+    <header id="site-header" class="scrolled">
+        <a class="brand" href="index2.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <button class="nav-toggle">&#9776;</button>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="index2.html#about">About Us</a>
+            <a href="index2.html#documents">Document</a>
+            <a href="index2.html#contact">Contact</a>
+            <a href="request2.html">Request</a>
+            <a href="my_requests2.html" class="logged-in-only">My Requests</a>
+            <a class="btn" id="login-btn" href="login2.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="auth page">
+        <section class="auth-side">
+            <div class="page-hero-bg"></div>
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <div class="auth-side-content">
+                <img class="auth-logo" src="images/AICS%20LOGO.png" alt="">
+                <h2 class="rise" style="--d: 0.2s">Welcome back to <span>AICS Appoint</span></h2>
+                <p class="rise" style="--d: 0.3s">Log in to request documents and follow each one until it's ready for pick up.</p>
+                <ul class="auth-points">
+                    <li class="rise" style="--d: 0.4s"><i class="fa-solid fa-file-circle-plus"></i> Request documents online</li>
+                    <li class="rise" style="--d: 0.5s"><i class="fa-solid fa-list-check"></i> Track the status of every request</li>
+                    <li class="rise" style="--d: 0.6s"><i class="fa-solid fa-box-open"></i> Know when it's ready for pick up</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="auth-main">
+            <div class="auth-card">
+                <p class="kicker rise" style="--d: 0.25s">Student &amp; Registrar</p>
+                <h1 class="rise" style="--d: 0.3s">Log in</h1>
+                <p class="auth-sub rise" style="--d: 0.35s">Enter your school email and password.</p>
+
+                <form class="login-form">
+                    <label class="rise" style="--d: 0.4s">Email
+                        <div class="input-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" name="email" placeholder="you@aics.edu.ph" autocomplete="username" required>
+                        </div>
+                    </label>
+                    <label class="rise" style="--d: 0.45s">Password
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </label>
+                    <p class="error-msg"></p>
+                    <div class="auth-row rise" style="--d: 0.5s">
+                        <span></span>
+                        <a class="small" href="#">Forgot password?</a>
+                    </div>
+                    <button class="btn btn-block rise" style="--d: 0.55s" type="submit">Log in <i class="fa-solid fa-arrow-right"></i></button>
+                    <p class="divider rise" style="--d: 0.6s">One login for</p>
+                    <div class="role-pills rise" style="--d: 0.65s">
+                        <span><i class="fa-solid fa-user-graduate"></i> Students</span>
+                        <span><i class="fa-solid fa-user-tie"></i> Registrar</span>
+                    </div>
+                    <p class="form-foot rise" style="--d: 0.7s">Don't have an account? <a href="signup2.html">Sign up</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script2.js?v=1"></script>
+    <script src="pages2.js?v=1"></script>
+</body>
+</html>

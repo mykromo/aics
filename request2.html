@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request a Document | AICS Appoint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css?v=1">
+    <link rel="stylesheet" href="index2.css?v=3">
+    <link rel="stylesheet" href="pages2.css?v=2">
+    <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
+</head>
+<body class="v2 inner">
+    <header id="site-header" class="scrolled">
+        <a class="brand" href="index2.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <button class="nav-toggle">&#9776;</button>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="index2.html#about">About Us</a>
+            <a href="index2.html#documents">Document</a>
+            <a href="index2.html#contact">Contact</a>
+            <a href="request2.html" aria-current="page">Request</a>
+            <a href="my_requests2.html" class="logged-in-only">My Requests</a>
+            <a class="btn" id="login-btn" href="login2.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="blob blob-1"></div>
+            <div class="wrap page-hero-content">
+                <p class="crumbs rise"><a href="index2.html">Home</a><i class="fa-solid fa-chevron-right"></i>Request</p>
+                <h1 class="rise" style="--d: 0.1s">Request a Document</h1>
+                <p class="lead rise" style="--d: 0.2s">Fill in the form below. You can follow your request on My Requests after you send it.</p>
+            </div>
+        </section>
+
+        <div class="wrap request-layout">
+            <section class="panel form-card rise" style="--d: 0.3s">
+                <h2>Your details</h2>
+                <p class="hint">All fields are required except "Other documents".</p>
+
+                <form class="request-form">
+                    <p class="form-group-title"><span>1</span> Student information</p>
+                    <div class="row">
+                        <label>First name
+                            <div class="input-icon"><i class="fa-solid fa-user"></i><input type="text" name="first" placeholder="Juan" required></div>
+                        </label>
+                        <label>Last name
+                            <div class="input-icon"><i class="fa-solid fa-user"></i><input type="text" name="last" placeholder="Dela Cruz" required></div>
+                        </label>
+                    </div>
+                    <label>Student ID
+                        <div class="input-icon"><i class="fa-solid fa-id-card"></i><input type="text" pattern="\d{1,6}" maxlength="6" placeholder="000000" required></div>
+                    </label>
+
+                    <p class="form-group-title"><span>2</span> Contact</p>
+                    <div class="row">
+                        <label>Email
+                            <div class="input-icon"><i class="fa-solid fa-envelope"></i><input type="email" placeholder="you@aics.edu.ph" required></div>
+                        </label>
+                        <label>Phone
+                            <div class="input-icon"><i class="fa-solid fa-phone"></i><input type="tel" placeholder="09XX XXX XXXX" required></div>
+                        </label>
+                    </div>
+
+                    <p class="form-group-title"><span>3</span> Document</p>
+                    <label>Document requested
+                        <select name="document" required>
+                            <option>Form 137 / SF1</option>
+                            <option>Form 138 / SF9</option>
+                            <option>Certificate of Good Moral</option>
+                            <option>Certificate of Registration</option>
+                            <option>Honorable Dismissal</option>
+                            <option>Transcript of Records (TOR)</option>
+                            <option>College Diploma</option>
+                            <option>CAV (Certification, Authentication, and Verification)</option>
+                            <option>Certificate of Graduation</option>
+                        </select>
+                    </label>
+                    <label>Other documents
+                        <div class="input-icon"><i class="fa-solid fa-plus"></i><input type="text" name="other" placeholder="Documents that are not listed"></div>
+                    </label>
+
+                    <p class="error-msg"></p>
+                    <button class="btn btn-block" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit request</button>
+                </form>
+            </section>
+
+            <aside class="side">
+                <section class="panel rise" style="--d: 0.4s">
+                    <h3>Selected document</h3>
+                    <div class="doc-preview" id="doc-preview">
+                        <div class="doc-icon"><i class="fa-solid fa-file-lines"></i></div>
+                        <div>
+                            <p class="doc-preview-name" id="doc-preview-name"></p>
+                            <p class="doc-preview-info" id="doc-preview-info"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="reminder2 rise" style="--d: 0.5s">
+                    <div class="reminder2-icon"><i class="fa-solid fa-bell"></i></div>
+                    <div>
+                        <p class="reminder-title">Reminder</p>
+                        <p>Registrar's Office is open from <b>8:00 AM to 5:00 PM</b> only. Document collection is available <b>Monday through Thursday</b>.</p>
+                    </div>
+                </div>
+
+                <section class="panel rise" style="--d: 0.6s">
+                    <h3>What happens next</h3>
+                    <ol class="side-steps">
+                        <li><b>Preparing</b> &ndash; your request is received.</li>
+                        <li><b>Processing</b> &ndash; the office checks your records.</li>
+                        <li><b>Waiting for Pick Up</b> &ndash; bring your ID and proof of payment.</li>
+                        <li><b>Completed</b> &ndash; you have your document.</li>
+                    </ol>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer-mini">&copy; 2026 Asian Institute of Computer Studies Commonwealth &middot; <a href="index2.html#contact">Contact us</a></footer>
+
+    <script src="script2.js?v=1"></script>
+    <script src="pages2.js?v=1"></script>
+</body>
+</html>

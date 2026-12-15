@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up | AICS Appoint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css?v=1">
+    <link rel="stylesheet" href="index2.css?v=3">
+    <link rel="stylesheet" href="pages2.css?v=2">
+    <script src="https://kit.fontawesome.com/b6f6d98836.js" crossorigin="anonymous"></script>
+</head>
+<body class="v2 inner">
+    <header id="site-header" class="scrolled">
+        <a class="brand" href="index2.html"><img src="images/AICS%20LOGO.png" alt="AICS logo">AICS Appoint</a>
+        <button class="nav-toggle">&#9776;</button>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="index2.html#about">About Us</a>
+            <a href="index2.html#documents">Document</a>
+            <a href="index2.html#contact">Contact</a>
+            <a href="request2.html">Request</a>
+            <a href="my_requests2.html" class="logged-in-only">My Requests</a>
+            <a class="btn" id="login-btn" href="login2.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="auth page">
+        <section class="auth-side">
+            <div class="page-hero-bg"></div>
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <div class="auth-side-content">
+                <img class="auth-logo" src="images/AICS%20LOGO.png" alt="">
+                <h2 class="rise" style="--d: 0.2s">Create your <span>AICS Appoint</span> account</h2>
+                <p class="rise" style="--d: 0.3s">One account for all your document requests at AICS Commonwealth.</p>
+                <ul class="auth-points">
+                    <li class="rise" style="--d: 0.4s"><i class="fa-solid fa-clock"></i> No more long lines at the office</li>
+                    <li class="rise" style="--d: 0.5s"><i class="fa-solid fa-list-check"></i> See every request in one place</li>
+                    <li class="rise" style="--d: 0.6s"><i class="fa-solid fa-circle-check"></i> Follow each step until it's completed</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="auth-main">
+            <div class="auth-card">
+                <p class="kicker rise" style="--d: 0.25s">New student</p>
+                <h1 class="rise" style="--d: 0.3s">Sign up</h1>
+                <p class="auth-sub rise" style="--d: 0.35s">It only takes a minute.</p>
+
+                <form>
+                    <label class="rise" style="--d: 0.4s">Email
+                        <div class="input-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" placeholder="you@aics.edu.ph" autocomplete="email" required>
+                        </div>
+                    </label>
+                    <label class="rise" style="--d: 0.45s">Password
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="Create a password" autocomplete="new-password" required>
+                            <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </label>
+                    <label class="rise" style="--d: 0.5s">Confirm password
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="Confirm your password" autocomplete="new-password" required>
+                            <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </label>
+                    <button class="btn btn-block rise" style="--d: 0.55s" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
+                    <p class="form-foot rise" style="--d: 0.6s">Already have an account? <a href="login2.html">Log in</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script2.js?v=1"></script>
+    <script src="pages2.js?v=1"></script>
+</body>
+</html>
